@@ -96,6 +96,11 @@ def block(d, x, y, lines, font, fill, leading):
     return y
 
 
+def pill_w(d, text, font=None, pad_x=7):
+    font = font or F(SANS_B, 10)
+    return tw(d, text, font) + 2 * pad_x
+
+
 def pill(d, x, y, text, fill, fg=(255, 255, 255), font=None, pad_x=7, pad_y=3):
     font = font or F(SANS_B, 10)
     w = tw(d, text, font) + 2 * pad_x
@@ -486,7 +491,7 @@ def render(stories_path, out_path):
         d.rounded_rectangle([x, y, x + w, y + 230], radius=4, fill=CARD, outline=FAINT, width=1)
         draw_scene(img, s["scene"], (x + 1, y + 1, x + w - 1, y + 89), s)
         disc(d, x + 18, y + 18, 13, s["no"])
-        bw = pill(d, 0, 0, s["badge"], BADGE_FILL[s["badge"]], font=F(SANS_B, 10))
+        bw = pill_w(d, s["badge"], F(SANS_B, 10))
         pill(d, x + w - 8 - bw, y + 10, s["badge"], BADGE_FILL[s["badge"]], font=F(SANS_B, 10))
         ft = F(SERIF, 15)
         tlines = wrap_text(d, s["title"], ft, w - 20)[:2]
@@ -511,7 +516,7 @@ def render(stories_path, out_path):
             d.rounded_rectangle([x, y, x + w, y + 137], radius=4, fill=CARD, outline=FAINT, width=1)
             draw_scene(img, s["scene"], (x + 1, y + 1, x + w - 1, y + 49), s)
             disc(d, x + 13, y + 13, 10, s["no"])
-            bw = pill(d, 0, 0, s["badge"], BADGE_FILL[s["badge"]], font=F(SANS_B, 8), pad_x=5, pad_y=2)
+            bw = pill_w(d, s["badge"], F(SANS_B, 8), pad_x=5)
             pill(d, x + w - 6 - bw, y + 7, s["badge"], BADGE_FILL[s["badge"]], font=F(SANS_B, 8), pad_x=5, pad_y=2)
             ft = F(SANS_B, 11)
             tlines = wrap_text(d, s["title"], ft, w - 16)[:2]
